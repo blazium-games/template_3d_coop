@@ -18,12 +18,15 @@ func _ready() -> void:
 	_check_actions()
 	apply_loudness()
 	await get_tree().process_frame
+	# A scene that swaps itself out in _ready leaves one frame with no scene, so look again.
+	await get_tree().process_frame
 	if not view_current():
 		push_error("No current camera. Add one and mark it current before shipping a build.")
 
 func view_current() -> bool:
-	if USE_3D:
-		return get_viewport().get_camera_3d() != null
+	if USE_3D and get_viewport().get_camera_3d() != null:
+		return true
+	# The roster opens first and is a 2D screen, so its Camera2D counts too.
 	return get_viewport().get_camera_2d() != null
 
 func _check_actions() -> void:
