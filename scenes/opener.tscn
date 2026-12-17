@@ -1,39 +1,285 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=23 format=3]
 
-[ext_resource type="Script" path="res://scripts/presenter.gd" id="1_opener"]
+[ext_resource type="Script" path="res://scripts/presenter.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/body_look.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/body_bar.gd" id="3"]
+[ext_resource type="Theme" path="res://scenes/hub_theme.tres" id="4"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_adventurers/Rogue.glb" id="5"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_adventurers/Knight.glb" id="6"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_dungeon/floor_tile_large.gltf" id="7"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_dungeon/wall.gltf" id="8"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_dungeon/pillar.gltf" id="9"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_dungeon/torch_mounted.gltf" id="10"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_dungeon/banner_patternA_blue.gltf" id="11"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_dungeon/banner_patternA_yellow.gltf" id="12"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_dungeon/barrel_large.gltf" id="13"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_dungeon/crates_stacked.gltf" id="14"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_dungeon/chest.gltf" id="15"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/Hit2.wav" id="16"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/Impact.wav" id="17"]
+[ext_resource type="AudioStream" path="res://assets/obsydianx_interface_sfx/error_style_2_001.ogg" id="18"]
+[ext_resource type="AudioStream" path="res://assets/obsydianx_interface_sfx/back_style_2_001.ogg" id="19"]
 
 [sub_resource type="Environment" id="R1"]
 background_mode = 1
+background_color = Color(0.09, 0.07, 0.14, 1)
 ambient_light_source = 2
+ambient_light_color = Color(0.58, 0.54, 0.72, 1)
 ambient_light_energy = 0.55
-ambient_light_color = Color(0.62, 0.66, 0.72, 1)
+tonemap_mode = 2
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.05
+fog_enabled = true
+fog_light_color = Color(0.2, 0.15, 0.3, 1)
+fog_density = 0.012
+
 [sub_resource type="BoxMesh" id="R2"]
-size = Vector3(10, 1, 10)
+size = Vector3(13, 1, 13)
+
 [sub_resource type="BoxShape3D" id="R3"]
 size = Vector3(10, 1, 10)
-[sub_resource type="BoxMesh" id="R4"]
-size = Vector3(0.6, 1.6, 0.6)
-[sub_resource type="BoxMesh" id="R5"]
-size = Vector3(0.6, 1.6, 0.6)
 
 [node name="Opener" type="Node3D"]
-script = ExtResource("1_opener")
+script = ExtResource("1")
+
 [node name="SunLamp" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-48, 32, 0)
+rotation_degrees = Vector3(-50, 30, 0)
+light_color = Color(0.78, 0.8, 1, 1)
+light_energy = 0.9
+shadow_enabled = true
+
 [node name="SkyFill" type="WorldEnvironment" parent="."]
 environment = SubResource("R1")
+
 [node name="RigEye" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 6)
+transform = Transform3D(1, 0, 0, 0, 0.8829, 0.4695, 0, -0.4695, 0.8829, 0, 5.4, 8.2)
+fov = 65.0
 current = true
+
 [node name="Deck" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
 [node name="DeckMesh" type="MeshInstance3D" parent="Deck"]
 mesh = SubResource("R2")
+
 [node name="DeckHit" type="CollisionShape3D" parent="Deck"]
 shape = SubResource("R3")
-[node name="RunnerMark" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.8, 0)
-mesh = SubResource("R4")
-[node name="AnchorMark" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.8, 0)
-mesh = SubResource("R5")
+
+[node name="Floor" type="Node3D" parent="."]
+
+[node name="Tile1" parent="Floor" instance=ExtResource("7")]
+position = Vector3(-4, 0, -4)
+
+[node name="Tile2" parent="Floor" instance=ExtResource("7")]
+position = Vector3(-4, 0, 0)
+
+[node name="Tile3" parent="Floor" instance=ExtResource("7")]
+position = Vector3(-4, 0, 4)
+
+[node name="Tile4" parent="Floor" instance=ExtResource("7")]
+position = Vector3(0, 0, -4)
+
+[node name="Tile5" parent="Floor" instance=ExtResource("7")]
+position = Vector3(0, 0, 0)
+
+[node name="Tile6" parent="Floor" instance=ExtResource("7")]
+position = Vector3(0, 0, 4)
+
+[node name="Tile7" parent="Floor" instance=ExtResource("7")]
+position = Vector3(4, 0, -4)
+
+[node name="Tile8" parent="Floor" instance=ExtResource("7")]
+position = Vector3(4, 0, 0)
+
+[node name="Tile9" parent="Floor" instance=ExtResource("7")]
+position = Vector3(4, 0, 4)
+
+[node name="Walls" type="Node3D" parent="."]
+
+[node name="Back1" parent="Walls" instance=ExtResource("8")]
+position = Vector3(-4, 0, -6.5)
+
+[node name="Back2" parent="Walls" instance=ExtResource("8")]
+position = Vector3(0, 0, -6.5)
+
+[node name="Back3" parent="Walls" instance=ExtResource("8")]
+position = Vector3(4, 0, -6.5)
+
+[node name="Side1" parent="Walls" instance=ExtResource("8")]
+position = Vector3(-6.5, 0, -4)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Side2" parent="Walls" instance=ExtResource("8")]
+position = Vector3(-6.5, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Side3" parent="Walls" instance=ExtResource("8")]
+position = Vector3(6.5, 0, -4)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Side4" parent="Walls" instance=ExtResource("8")]
+position = Vector3(6.5, 0, 0)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Pillar1" parent="Walls" instance=ExtResource("9")]
+position = Vector3(-6.5, 0, -6.5)
+
+[node name="Pillar2" parent="Walls" instance=ExtResource("9")]
+position = Vector3(6.5, 0, -6.5)
+
+[node name="Pillar3" parent="Walls" instance=ExtResource("9")]
+position = Vector3(-6.5, 0, 2.5)
+
+[node name="Pillar4" parent="Walls" instance=ExtResource("9")]
+position = Vector3(6.5, 0, 2.5)
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="RunnerBanner" parent="Props" instance=ExtResource("11")]
+position = Vector3(-2, 0, -6.5)
+
+[node name="AnchorBanner" parent="Props" instance=ExtResource("12")]
+position = Vector3(2, 0, -6.5)
+
+[node name="TorchWest" parent="Props" instance=ExtResource("10")]
+position = Vector3(-4, 1.8, -6)
+
+[node name="TorchEast" parent="Props" instance=ExtResource("10")]
+position = Vector3(4, 1.8, -6)
+
+[node name="Barrel" parent="Props" instance=ExtResource("13")]
+position = Vector3(-5.3, 0, -5.2)
+scale = Vector3(0.6, 0.6, 0.6)
+
+[node name="Crates" parent="Props" instance=ExtResource("14")]
+position = Vector3(5.2, 0, -5.2)
+rotation_degrees = Vector3(0, -20, 0)
+scale = Vector3(0.6, 0.6, 0.6)
+
+[node name="Chest" parent="Props" instance=ExtResource("15")]
+position = Vector3(0, 0, -5.9)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="GlowWest" type="OmniLight3D" parent="Props"]
+position = Vector3(-4, 2.6, -5.2)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 2.0
+omni_range = 7.0
+
+[node name="GlowEast" type="OmniLight3D" parent="Props"]
+position = Vector3(4, 2.6, -5.2)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 2.0
+omni_range = 7.0
+
+[node name="HubGlow" type="OmniLight3D" parent="Props"]
+position = Vector3(0, 3.5, 1.5)
+light_color = Color(0.68, 0.25, 0.87, 1)
+light_energy = 0.7
+omni_range = 9.0
+
+[node name="RunnerMark" type="Node3D" parent="."]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -2.5, 0, 1)
+script = ExtResource("2")
+
+[node name="Model" parent="RunnerMark" instance=ExtResource("5")]
+
+[node name="AnchorMark" type="Node3D" parent="."]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 2, 0, -1)
+script = ExtResource("2")
+
+[node name="Model" parent="AnchorMark" instance=ExtResource("6")]
+
+[node name="Bars" type="CanvasLayer" parent="."]
+
+[node name="RunnerBar" type="Control" parent="Bars"]
+layout_mode = 3
+offset_right = 180.0
+offset_bottom = 48.0
+mouse_filter = 2
+script = ExtResource("3")
+title = "Runner"
+tint = Color(0.3, 0.6, 0.9, 1)
+
+[node name="AnchorBar" type="Control" parent="Bars"]
+layout_mode = 3
+offset_right = 180.0
+offset_bottom = 48.0
+mouse_filter = 2
+script = ExtResource("3")
+title = "Anchor"
+tint = Color(0.95, 0.55, 0.2, 1)
+
+[node name="Readout" type="CanvasLayer" parent="."]
+
+[node name="Plate" type="ColorRect" parent="Readout"]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 900.0
+offset_bottom = 124.0
+mouse_filter = 2
+color = Color(0.137, 0.11, 0.216, 0.88)
+
+[node name="Accent" type="ColorRect" parent="Readout"]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 24.0
+offset_bottom = 124.0
+mouse_filter = 2
+color = Color(0.678, 0.255, 0.871, 1)
+
+[node name="Text" type="Label" parent="Readout"]
+offset_left = 38.0
+offset_top = 18.0
+offset_right = 1256.0
+offset_bottom = 124.0
+theme = ExtResource("4")
+theme_override_constants/line_spacing = -4
+
+[node name="Brand" type="Label" parent="Readout"]
+offset_left = 1000.0
+offset_top = 680.0
+offset_right = 1264.0
+offset_bottom = 712.0
+theme = ExtResource("4")
+modulate = Color(1, 1, 1, 0.75)
+text = "Made with Blazium"
+horizontal_alignment = 2
+
+[node name="Veil" type="CanvasLayer" parent="."]
+layer = 5
+visible = false
+
+[node name="Dim" type="ColorRect" parent="Veil"]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.137, 0.11, 0.216, 0.72)
+
+[node name="Word" type="Label" parent="Veil"]
+offset_top = 320.0
+offset_right = 1280.0
+offset_bottom = 400.0
+theme = ExtResource("4")
+theme_override_font_sizes/font_size = 64
+text = "Paused  /  Esc to resume"
+horizontal_alignment = 1
+
+[node name="HitSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("16")
+volume_db = -12.0
+
+[node name="DownSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("17")
+volume_db = -10.0
+
+[node name="RejectSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("18")
+volume_db = -12.0
+
+[node name="PauseSound" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+stream = ExtResource("19")
+volume_db = -14.0
