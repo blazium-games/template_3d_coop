@@ -20,7 +20,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	# A scene that swaps itself out in _ready leaves one frame with no scene, so look again.
 	await get_tree().process_frame
-	if not view_current():
+	if get_tree().current_scene != null and not view_current():
 		push_error("No current camera. Add one and mark it current before shipping a build.")
 
 func view_current() -> bool:
